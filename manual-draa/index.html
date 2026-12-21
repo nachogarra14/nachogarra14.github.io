@@ -172,7 +172,39 @@ const datos=[
 
 {n:"Zenuas 33",f:"Fuerzas umbaranas",c:"Vehículos aéreos",t:"Caza estelar",v:"400 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañón de plasma (1), lanzamisiles (2)",fab:"Ghost Armaments",hip:"No",vel:"250 km/h",img:"imagenes/zenoas-33.jpg"}
 ];
+const descripciones = {
+  "ARC-170": "Caza estelar pesado utilizado por la República Galáctica en batallas espaciales. Su gran potencia de fuego le permite enfrentarse a naves capitales y cazas enemigos.",
 
+  "Rho Class": "Lanzadera de transporte utilizada para trasladar personal y tropas. Está equipada con armamento suficiente para defenderse durante operaciones espaciales.",
+
+  "V-Wing": "Caza estelar ligero e interceptor de gran agilidad. Sus alas radiadoras plegables y sus rápidos cañones láser lo hacen eficaz contra enemigos veloces, aunque depende de transportadores para viajes largos.",
+
+  "Eta-2 Actis": "Interceptor ligero utilizado ampliamente por pilotos Jedi durante las últimas etapas de las Guerras Clon. Es veloz, maniobrable y está diseñado para el combate espacial directo.",
+
+  "NTB-630": "Bombardero naval republicano diseñado para atacar naves capitales y estaciones espaciales. Posee un gran poder ofensivo, pero necesita escolta frente a cazas ágiles.",
+
+  "LAAT/i": "Nave de transporte de asalto y cañonera utilizada para desplegar tropas directamente en zonas de combate. Combina transporte de infantería con fuego de cobertura cercano.",
+
+  "LAAT/c": "Variante de transporte pesado del LAAT, diseñada para trasladar vehículos como el AT-TE. Puede transportar carga externa mediante abrazaderas magnéticas.",
+
+  "V-19 Torrent": "Caza estelar de escolta y patrulla utilizado durante las primeras etapas de las Guerras Clon. Es una nave versátil destinada a la defensa de flotas y operaciones de apoyo.",
+
+  "T-38 W-Wing": "Caza estelar republicano con gran potencia de fuego y resistencia. Es eficaz contra blancos grandes, aunque depende de escolta frente a interceptores rápidos.",
+
+  "Z-95": "Caza estelar versátil y resistente, reconocido por su facilidad de mantenimiento y adaptación a diferentes funciones de combate.",
+
+  "Vulture": "Caza estelar droide producido en grandes cantidades por la C.I.S. Opera de forma autónoma y puede desplegarse masivamente desde naves capitales.",
+
+  "Tri-Caza": "Caza droide avanzado diseñado para enfrentarse a cazas Jedi y naves de escolta. Cuenta con buena maniobrabilidad y una potencia de fuego superior a la del Vulture.",
+
+  "Hyena": "Caza y bombardero droide derivado del Vulture. Está optimizado para bombardeos y ataques contra objetivos terrestres y navales.",
+
+  "HMP Gunship": "Cañonera droide de apoyo pesado utilizada para proporcionar fuego de cobertura a las fuerzas separatistas.",
+
+  "UT-AT": "Vehículo republicano de artillería pesada y transporte, diseñado para operar en terrenos difíciles y proporcionar apoyo de largo alcance.",
+
+  "AT-RT": "Caminante ligero utilizado para reconocimiento, patrullaje y apoyo a la infantería clon en terrenos donde los vehículos más grandes tienen dificultades."
+};
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
 function mostrar() {
@@ -202,7 +234,36 @@ function mostrar() {
     </article>
   `).join("") || "<p>No se encontraron unidades.</p>";
 }
-function abrir(i){let d=datos[i];$("detalle").innerHTML=`<h2>${d.n}</h2><p><b>Facción:</b> ${d.f}<br><b>Categoría:</b> ${d.c}<br><b>Clase:</b> ${d.t}</p><ul><li><b>Vida:</b> ${d.v}</li><li><b>Reparación:</b> ${d.r}</li><li><b>Tripulación:</b> ${d.trip}</li><li><b>Armamento:</b> ${d.arm}</li><li><b>Fabricante:</b> ${d.fab}</li><li><b>Hiperespacio:</b> ${d.hip}</li><li><b>Aceleración:</b> ${d.vel}</li></ul>`;$("modal").style.display="block"}
+function abrir(i) {
+  const d = datos[i];
+
+  $("detalle").innerHTML = `
+    <h2>${d.n}</h2>
+
+    <p>
+      <b>Facción:</b> ${d.f}<br>
+      <b>Categoría:</b> ${d.c}<br>
+      <b>Clase:</b> ${d.t}
+    </p>
+
+    <ul>
+      <li><b>Vida:</b> ${d.v}</li>
+      <li><b>Reparación:</b> ${d.r}</li>
+      <li><b>Tripulación:</b> ${d.trip}</li>
+      <li><b>Armamento:</b> ${d.arm}</li>
+      <li><b>Fabricante:</b> ${d.fab}</li>
+      <li><b>Hiperespacio:</b> ${d.hip}</li>
+      <li><b>Aceleración máxima:</b> ${d.vel}</li>
+    </ul>
+
+    <section class="descripcion">
+      <h3>Descripción</h3>
+      <p>${descripciones[d.n] || "Descripción pendiente de agregar."}</p>
+    </section>
+  `;
+
+  $("modal").style.display = "block";
+}
 function cerrar() {
   document.getElementById("modal").style.display = "none";
 }
