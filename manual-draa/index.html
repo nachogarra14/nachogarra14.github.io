@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de Vehículos — Draa</title>
+<style>
+body{margin:0;background:#10141c;color:#eee;font:16px Arial}
+header{padding:28px;text-align:center;background:#182235}
+h1{margin:0 0 18px;color:#ffd166}
+.controles{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:20px auto}
+input,select,button{padding:11px;border:0;border-radius:6px}
+input{flex:1;min-width:220px}button{cursor:pointer;background:#ffd166}
+main{max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#1d2635;border-radius:10px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:145px;object-fit:cover;background:#293449}
+.card div{padding:14px}.card h2{margin:0 0 8px;font-size:20px}
+small{color:#aebbd0}.modal{display:none;position:fixed;inset:0;background:#000b;padding:5vh 20px}
+.ficha{max-width:700px;max-height:85vh;overflow:auto;margin:auto;padding:24px;background:#1d2635;border-radius:10px}
+.cerrar{float:right;background:#e76f51;color:white}
+li{margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Manual de Vehículos — Draa</h1>
+<div class="controles">
+<input id="buscar" placeholder="Buscar por nombre, clase o fabricante">
+<select id="faccion"><option>Todas las facciones</option></select>
+<select id="categoria"><option>Todas las categorías</option></select>
+<select id="tipo"><option>Todos los tipos</option></select>
+<button onclick="limpiar()">Limpiar filtros</button>
+</div>
+</header>
+<main><div id="lista" class="grid"></div></main>
+<div id="modal" class="modal"><article class="ficha">
+<button class="cerrar" onclick="cerrar()">Cerrar</button><div id="detalle"></div>
+</article></div>
+<script>
+const datos=[
+const datos=[
+{n:"ARC-170",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar pesado",v:"350 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1), copiloto (1), artillero (1), astromecánico (1)",arm:"Cañones láser (2), cañón de artillería (1), torpedos de protones (2)",fab:"Incom / Subpro",hip:"Sí",vel:"240 km/h",img:"imagenes/arc-170.jpg"},
+{n:"Rho Class",f:"República Galáctica",c:"Vehículos aéreos",t:"Lanzadera de transporte",v:"2000 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1), pasajeros (15)",arm:"Cañones láser (2), cañón de artillería (1), torpedos de protones (2)",fab:"Incom / Subpro",hip:"Sí",vel:"240 km/h",img:"imagenes/rho-class.jpg"},
+{n:"V-Wing",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar ligero / interceptor",v:"250 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1), astromecánico (1)",arm:"Cañones láser (2), misiles de iones (2)",fab:"Kuat Systems Engineering",hip:"No",vel:"250 km/h",img:"imagenes/v-wing.jpg"},
+{n:"Eta-2 Actis",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"360 HP / 600 HP icónico",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1), astromecánico (1)",arm:"Cañones láser ligeros (2), cañones láser pesados (2)",fab:"Kuat Systems Engineering",hip:"Sí",vel:"260 km/h",img:"imagenes/eta-2.jpg"},
+{n:"NTB-630",f:"República Galáctica",c:"Vehículos aéreos",t:"Bombardero",v:"350 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artillero (1)",arm:"Cañones láser (2), cañón de protones (1), misiles de racimo (1)",fab:"Incom / Subpro",hip:"No",vel:"195 km/h",img:"imagenes/ntb-630.jpg"},
+{n:"LAAT/i",f:"República Galáctica",c:"Vehículos aéreos",t:"Nave de transporte de asalto / cañonera",v:"1400 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), copiloto (1), artilleros (2), pasajeros (13)",arm:"Cañones láser (3), esferas láser (2), torretas láser (2), lanzamisiles (2)",fab:"Rothana Heavy Engineering",hip:"Sí",vel:"195 km/h",img:"imagenes/laat-i.jpg"},
+{n:"LAAT/c",f:"República Galáctica",c:"Vehículos aéreos",t:"Nave de transporte pesado",v:"1500 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), copiloto (1)",arm:"Cañones láser (3)",fab:"Rothana Heavy Engineering",hip:"No",vel:"195 km/h",img:"imagenes/laat-c.jpg"},
+{n:"V-19 Torrent",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"200 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1)",arm:"Cañones láser (2), misiles de concusión (2)",fab:"Slayn & Korpil",hip:"No",vel:"280 km/h",img:"imagenes/v-19.jpg"},
+{n:"T-38 W-Wing",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1)",arm:"Cañones láser (4), misiles de protones (2)",fab:"Incom / Subpro",hip:"No",vel:"250 km/h",img:"imagenes/t-38.jpg"},
+{n:"Z-95",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza furtivo",v:"250 HP",r:"Nivel 2 — 4 éxitos",trip:"Piloto (1)",arm:"Cañones bláster (2), misiles de iones (2)",fab:"Incom / Subpro",hip:"No",vel:"250 km/h",img:"imagenes/z-95.jpg"}
+];
+const $=id=>document.getElementById(id);
+["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
+function mostrar(){let q=$("buscar").value.toLowerCase(),f=$("faccion").value,c=$("categoria").value,t=$("tipo").value;
+$("lista").innerHTML=datos.filter(d=>(d.n+" "+d.t+" "+d.f+" "+d.fab).toLowerCase().includes(q)&&(f=="Todas las facciones"||d.f==f)&&(c=="Todas las categorías"||d.c==c)&&(t=="Todos los tipos"||d.t==t)).map((d,i)=>`<article class="card" onclick="abrir(${i})"><img src="${d.img}" onerror="this.style.visibility='hidden'"><div><h2>${d.n}</h2><small>${d.f} · ${d.t}</small></div></article>`).join("")||"<p>No se encontraron unidades.</p>"}
+function abrir(i){let d=datos[i];$("detalle").innerHTML=`<h2>${d.n}</h2><p><b>Facción:</b> ${d.f}<br><b>Categoría:</b> ${d.c}<br><b>Clase:</b> ${d.t}</p><ul><li><b>Vida:</b> ${d.v}</li><li><b>Reparación:</b> ${d.r}</li><li><b>Tripulación:</b> ${d.trip}</li><li><b>Armamento:</b> ${d.arm}</li><li><b>Fabricante:</b> ${d.fab}</li><li><b>Hiperespacio:</b> ${d.hip}</li><li><b>Aceleración:</b> ${d.vel}</li></ul>`;$("modal").style.display="block"}
+function cerrar(){$("modal").style.display="none"} function limpiar(){location.reload()}
+document.querySelectorAll("input,select").forEach(e=>e.oninput=mostrar);mostrar();
+</script>
+</body>
+</html>
