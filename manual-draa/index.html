@@ -249,7 +249,41 @@ const descripciones = {
 
   "GAT": "Tanque ligero blindado destinado a proporcionar apoyo pesado a las fuerzas terrestres mediante cañones láser y lanzamisiles.",
 
-  "HAG-M": "Vehículo de artillería móvil diseñado para proporcionar fuego indirecto y ataques de largo alcance a las fuerzas enemigas."
+  "HAG-M": "Vehículo de artillería móvil diseñado para proporcionar fuego indirecto y ataques de largo alcance a las fuerzas enemigas.",
+    "Acclamator": "Nave de asalto militar y transporte transgaláctico de la República. También funciona como portanaves y puede desplegar tropas, cañoneras y caminantes en zonas de combate.",
+
+  "Corbeta CR90": "Corbeta rápida y versátil utilizada para ataques rápidos, escolta y ruptura de bloqueos. Su velocidad y maniobrabilidad le permiten cumplir misiones diplomáticas o militares.",
+
+  "Crucero Clase Consular / Charger C70": "El crucero clase Consular fue concebido como nave diplomática para transportar Jedi y representantes oficiales. Su variante Charger C70 fue reacondicionada con blindaje y armamento para tareas de escolta y combate.",
+
+  "Arquitens": "Crucero ligero utilizado para patrullaje, escolta y control de sectores estratégicos. Combina movilidad, potencia de fuego y capacidad para mantener presencia militar prolongada.",
+
+  "Pelta": "Fragata versátil empleada en funciones médicas, logísticas y militares. Su función principal es brindar apoyo, transportar personal y asistir a otras unidades de la flota.",
+
+  "Nebula": "Destructor estelar de nueva generación diseñado para ofrecer gran potencia de fuego con una tripulación reducida. Actúa como buque capital de primera línea y centro de mando.",
+
+  "Venator": "Destructor estelar y portanaves de combate de la República. Su gran hangar permite desplegar numerosos cazas mientras sus baterías pesadas enfrentan a las naves enemigas.",
+
+  "Secutor": "Destructor estelar pesado especializado en el despliegue masivo de cazas. Funciona como centro de mando ofensivo y plataforma de proyección de fuerza.",
+
+  "C-9979 Lander": "Nave de desembarco masivo de la C.I.S. Diseñada para transportar y desplegar grandes cantidades de tropas, droides y vehículos directamente sobre la superficie de un planeta.",
+
+  "Gozanti": "Carguero armado de tamaño medio utilizado para patrulla, escolta y transporte táctico. Su bajo costo y versatilidad permiten emplearlo en rutas comerciales y sectores estratégicos.",
+
+  "Captor": "Crucero especializado en transportar municiones pesadas y abastecer a las flotas separatistas. Su importancia está principalmente en el apoyo logístico durante operaciones prolongadas.",
+
+  "Munificent": "Fragata estelar pesada de la C.I.S. especializada en bombardeo y apoyo de fuego a larga distancia contra naves capitales y objetivos estratégicos.",
+
+  "Providence": "Acorazado pesado utilizado como nave insignia, centro de mando y plataforma de asalto. Coordina grandes fuerzas mientras despliega cazas y unidades droides.",
+
+  "DH-Omni": "Nave de apoyo y control táctico destinada a coordinar grandes contingentes de droides. También cumple funciones logísticas y de transporte de fuerzas mecanizadas.",
+
+  "Subjugator": "Crucero pesado diseñado para neutralizar flotas enemigas mediante enormes cañones iónicos capaces de desactivar escudos, sistemas eléctricos y armamento.",
+
+  "Recusant": "Destructor ligero utilizado como unidad de línea y apoyo de fuego. Su elevada automatización y sus múltiples baterías le permiten combatir junto a flotas mayores o actuar de forma independiente.",
+
+  "Lucrehulk": "Acorazado y nave de control de la C.I.S. Su enorme capacidad de transporte y despliegue permite coordinar ejércitos droides, suministros y fuerzas espaciales durante campañas prolongadas."
+
 };
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
