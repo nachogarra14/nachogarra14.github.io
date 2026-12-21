@@ -69,7 +69,14 @@ const datos=[
 {n:"HAVw A6 Juggernaut",f:"República Galáctica",c:"Vehículos terrestres",t:"Tanque",v:"5000 HP",r:"Nivel 5 — 10 éxitos",trip:"Piloto (1), artilleros (3), pasajeros (18)",arm:"Cañones láser duales (2), lanzamisiles (2), cañón láser pesado de fuego rápido (1), cañones bláster de fuego rápido (2)",fab:"Kuat Drive Yards",hip:"No aplica",vel:"40 km/h",img:"imagenes/juggernaut.jpg"},
 
 {n:"TX-130 Saber",f:"República Galáctica",c:"Vehículos terrestres",t:"Tanque repulsor",v:"2200 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artillero (1)",arm:"Cañón láser dual (1), lanzamisiles duales (1), torreta láser (1) o cañón de rayos láser (1)",fab:"Rothana Heavy Engineering",hip:"No aplica",vel:"27 km/h",img:"imagenes/tx-130.jpg"}
+,
+{n:"AAT",f:"C.I.S.",c:"Vehículos terrestres",t:"Tanque repulsor medio",v:"2500 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artillero (1)",arm:"Cañón láser pesado (1), cañones láser (4), lanzamisiles de concusión (6)",fab:"Baktoid Armor Workshop",hip:"No aplica",vel:"27 km/h",img:"imagenes/aat.jpg"},
+{n:"OG-9",f:"C.I.S.",c:"Vehículos terrestres",t:"Droide de combate",v:"2500 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañón láser pesado (1), cañón de rayo láser (1)",fab:"Baktoid Armor Workshop",hip:"No aplica",vel:"15 km/h",img:"imagenes/og-9.jpg"},
+{n:"LM-432",f:"C.I.S.",c:"Vehículos terrestres",t:"Tanque droide",v:"2000 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones bláster (3)",fab:"Ejército de droides de la Unión Tecnológica / Mustafar",hip:"No aplica",vel:"No especificada",img:"imagenes/lm-432.jpg"},
+{n:"Octuptarra",f:"C.I.S.",c:"Vehículos terrestres",t:"Droide de combate andador",v:"8000 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones láser (3)",fab:"Ejército de droides de la Unión Tecnológica / Mustafar",hip:"No aplica",vel:"No especificada",img:"imagenes/octuptarra.jpg"},
+{n:"Droide araña enano DSD1",f:"C.I.S.",c:"Vehículos terrestres",t:"Droide de combate",v:"500 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañón láser (1)",fab:"Baktoid Armor Workshop",hip:"No aplica",vel:"No especificada",img:"imagenes/dsd1.jpg"}
 ];
+
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
 function mostrar(){let q=$("buscar").value.toLowerCase(),f=$("faccion").value,c=$("categoria").value,t=$("tipo").value;
