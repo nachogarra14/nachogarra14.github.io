@@ -246,7 +246,7 @@ function mostrar() {
     const indice = datos.indexOf(d);
 
     return `
-      <article class="card" onclick="abrir(datos.indexOf(d))">
+      <article class="card" data-indice="${indice}">
         <img src="${d.img}" onerror="this.style.display='none'">
         <div>
           <h2>${d.n}</h2>
@@ -255,6 +255,12 @@ function mostrar() {
       </article>
     `;
   }).join("") || "<p>No se encontraron unidades.</p>";
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      abrir(Number(card.dataset.indice));
+    });
+  });
 }
 function abrir(i) {
   const d = datos[i];
