@@ -48,9 +48,27 @@ main{max-width:1100px;margin:auto}
 }
 
 .card div{padding:14px}.card h2{margin:0 0 8px;font-size:20px}
-small{color:#aebbd0}.modal{display:none;position:fixed;inset:0;background:#000b;padding:5vh 20px}
-.ficha{max-width:700px;max-height:85vh;overflow:auto;margin:auto;padding:24px;background:#1d2635;border-radius:10px}
-.cerrar{float:right;background:#e76f51;color:white}
+small{color:#aebbd0}.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#000b;
+  padding:5vh 20px;
+}
+
+.ficha{
+  position:relative;
+  z-index:1001;
+  max-width:700px;
+  max-height:85vh;
+  overflow:auto;
+  margin:auto;
+  padding:24px;
+  background:#1d2635;
+  border-radius:10px;
+}
+
 li{margin:8px 0}
 </style>
 </head>
@@ -224,15 +242,19 @@ function mostrar() {
       (t === "Todos los tipos" || d.t === t);
   });
 
-  $("lista").innerHTML = resultados.map(d => `
-    <article class="card" onclick="abrir(datos.indexOf(d))">
-      <img src="${d.img}" onerror="this.style.display='none'">
-      <div>
-        <h2>${d.n}</h2>
-        <small>${d.f} · ${d.t}</small>
-      </div>
-    </article>
-  `).join("") || "<p>No se encontraron unidades.</p>";
+  $("lista").innerHTML = resultados.map(d => {
+    const indice = datos.indexOf(d);
+
+    return `
+      <article class="card" onclick="abrir(datos.indexOf(d))">
+        <img src="${d.img}" onerror="this.style.display='none'">
+        <div>
+          <h2>${d.n}</h2>
+          <small>${d.f} · ${d.t}</small>
+        </div>
+      </article>
+    `;
+  }).join("") || "<p>No se encontraron unidades.</p>";
 }
 function abrir(i) {
   const d = datos[i];
