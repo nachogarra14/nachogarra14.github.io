@@ -49,6 +49,15 @@ const datos=[
 {n:"V-19 Torrent",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"200 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1)",arm:"Cañones láser (2), misiles de concusión (2)",fab:"Slayn & Korpil",hip:"No",vel:"280 km/h",img:"imagenes/v-19.jpg"},
 {n:"T-38 W-Wing",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"Nivel 3 — 6 éxitos",trip:"Piloto (1)",arm:"Cañones láser (4), misiles de protones (2)",fab:"Incom / Subpro",hip:"No",vel:"250 km/h",img:"imagenes/t-38.jpg"},
 {n:"Z-95",f:"República Galáctica",c:"Vehículos aéreos",t:"Caza furtivo",v:"250 HP",r:"Nivel 2 — 4 éxitos",trip:"Piloto (1)",arm:"Cañones bláster (2), misiles de iones (2)",fab:"Incom / Subpro",hip:"No",vel:"250 km/h",img:"imagenes/z-95.jpg"}
+,
+{n:"Vulture",f:"C.I.S.",c:"Vehículos aéreos",t:"Caza estelar droide",v:"250 HP",r:"Nivel 2 — 4 éxitos",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones láser (2), cañones láser de repetición (2), lanzadores de torpedos (2)",fab:"Haor Chall Engineering / Baktoid Armor Workshop",hip:"Sí",vel:"250 km/h",img:"imagenes/vulture.jpg"},
+
+{n:"Tri-Caza",f:"C.I.S.",c:"Vehículos aéreos",t:"Caza estelar droide",v:"320 HP",r:"Nivel 2 — 4 éxitos",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones bláster (3), cañón bláster pesado (1)",fab:"Phlac-Arphocc Automata Industries",hip:"No",vel:"195 km/h",img:"imagenes/tri-caza.jpg"},
+
+{n:"Hyena",f:"C.I.S.",c:"Vehículos aéreos",t:"Caza/bombardero droide",v:"350 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones láser (2), cañón de protones (1), escotilla de bombas de racimo (1)",fab:"Baktoid Armor Workshop",hip:"No",vel:"195 km/h",img:"imagenes/hyena.jpg"},
+
+{n:"HMP Gunship",f:"C.I.S.",c:"Vehículos aéreos",t:"Cañonera droide",v:"1400 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañón láser frontal (1), cañones láser duales (2), cañones ligeros (2)",fab:"Baktoid Armor Workshop",hip:"Sí",vel:"195 km/h",img:"imagenes/hmp-gunship.jpg"}
+
 ];
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
