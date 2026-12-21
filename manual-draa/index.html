@@ -57,7 +57,19 @@ const datos=[
 {n:"Hyena",f:"C.I.S.",c:"Vehículos aéreos",t:"Caza/bombardero droide",v:"350 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañones láser (2), cañón de protones (1), escotilla de bombas de racimo (1)",fab:"Baktoid Armor Workshop",hip:"No",vel:"195 km/h",img:"imagenes/hyena.jpg"},
 
 {n:"HMP Gunship",f:"C.I.S.",c:"Vehículos aéreos",t:"Cañonera droide",v:"1400 HP",r:"No es posible",trip:"No requiere tripulación (droide autónomo)",arm:"Cañón láser frontal (1), cañones láser duales (2), cañones ligeros (2)",fab:"Baktoid Armor Workshop",hip:"Sí",vel:"195 km/h",img:"imagenes/hmp-gunship.jpg"}
+},
 
+{n:"UT-AT",f:"República Galáctica",c:"Vehículos terrestres",t:"Artillería pesada / transporte",v:"3800 HP + escudo grande",r:"Solo la 212",trip:"17 espacios: piloto, artillero, 4 miniartilleros y 11 tropas",arm:"Torreta ligera y misiles, torreta de artillero y 4 minitorretas traseras",fab:"Kuat Systems Engineering",hip:"No aplica",vel:"55 km/h",img:"imagenes/ut-at.jpg"},
+
+{n:"AT-RT",f:"República Galáctica",c:"Vehículos terrestres",t:"Caminante",v:"500–700 HP",r:"No especificado",trip:"Piloto (1)",arm:"Cañón láser (1)",fab:"Kuat Systems Engineering",hip:"No aplica",vel:"55 km/h",img:"imagenes/at-rt.jpg"},
+
+{n:"AT-TE",f:"República Galáctica",c:"Vehículos terrestres",t:"Caminante",v:"3000 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artilleros (2), pasajeros (4)",arm:"Cañones láser antipersonales (6), cañón conductor de masas (1)",fab:"Kuat Systems Engineering / Rothana Heavy Engineering",hip:"No aplica",vel:"17 km/h",img:"imagenes/at-te.jpg"},
+
+{n:"BARC Speeder",f:"República Galáctica",c:"Vehículos terrestres",t:"Speeder",v:"150 HP",r:"Nivel 2 — 4 éxitos",trip:"Piloto (1)",arm:"Cañones láser antipersonales (2), cañones bláster ligeros (2)",fab:"Aratech Repulsor Company",hip:"No aplica",vel:"110 km/h",img:"imagenes/barc-speeder.jpg"},
+
+{n:"HAVw A6 Juggernaut",f:"República Galáctica",c:"Vehículos terrestres",t:"Tanque",v:"5000 HP",r:"Nivel 5 — 10 éxitos",trip:"Piloto (1), artilleros (3), pasajeros (18)",arm:"Cañones láser duales (2), lanzamisiles (2), cañón láser pesado de fuego rápido (1), cañones bláster de fuego rápido (2)",fab:"Kuat Drive Yards",hip:"No aplica",vel:"40 km/h",img:"imagenes/juggernaut.jpg"},
+
+{n:"TX-130 Saber",f:"República Galáctica",c:"Vehículos terrestres",t:"Tanque repulsor",v:"2200 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artillero (1)",arm:"Cañón láser dual (1), lanzamisiles duales (1), torreta láser (1) o cañón de rayos láser (1)",fab:"Rothana Heavy Engineering",hip:"No aplica",vel:"27 km/h",img:"imagenes/tx-130.jpg"}
 ];
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
