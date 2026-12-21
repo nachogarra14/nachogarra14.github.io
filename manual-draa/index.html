@@ -7,7 +7,26 @@
 <style>
 body{margin:0;background:#10141c;color:#eee;font:16px Arial}
 header{padding:28px;text-align:center;background:#182235}
-h1{margin:0 0 18px;color:#ffd166}
+h1{
+  margin:0 0 18px;
+  color:#ffd166;
+}
+
+.titulo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+
+.titulo img{
+  width:64px;
+  height:64px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #ffd166;
+}
+
 .controles{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:20px auto}
 input,select,button{padding:11px;border:0;border-radius:6px}
 input{flex:1;min-width:220px}button{cursor:pointer;background:#ffd166}
@@ -24,7 +43,11 @@ li{margin:8px 0}
 </head>
 <body>
 <header>
-<h1>Manual de Vehículos — Draa</h1>
+<div class="titulo">
+  <img src="imagenes/draa.jpg" alt="Draa">
+  <h1>Manual de Vehículos — Draa</h1>
+</div>
+
 <div class="controles">
 <input id="buscar" placeholder="Buscar por nombre, clase o fabricante">
 <select id="faccion"><option>Todas las facciones</option></select>
