@@ -221,7 +221,35 @@ const descripciones = {
 
   "UT-AT": "Vehículo republicano de artillería pesada y transporte, diseñado para operar en terrenos difíciles y proporcionar apoyo de largo alcance.",
 
-  "AT-RT": "Caminante ligero utilizado para reconocimiento, patrullaje y apoyo a la infantería clon en terrenos donde los vehículos más grandes tienen dificultades."
+  "AT-RT": "Caminante ligero utilizado para reconocimiento, patrullaje y apoyo a la infantería clon en terrenos donde los vehículos más grandes tienen dificultades.",
+  
+  "AT-TE": "Caminante de asalto pesado de la República. Combina blindaje, potencia de fuego y capacidad para transportar tropas clon en terrenos hostiles.",
+
+  "BARC Speeder": "Vehículo rápido de reconocimiento utilizado para exploración, patrullaje y mensajería. Destaca por su velocidad y maniobrabilidad.",
+
+  "HAVw A6 Juggernaut": "Vehículo pesado de asalto con ruedas, diseñado para transportar tropas y proporcionar apoyo de fuego en el campo de batalla.",
+
+  "TX-130 Saber": "Tanque repulsor rápido de la República. Prioriza la velocidad y la maniobrabilidad para ejecutar ataques rápidos y reposicionarse.",
+
+  "AAT": "Tanque repulsor utilizado por las fuerzas separatistas para proporcionar apoyo directo a los droides de batalla mediante fuego pesado.",
+
+  "OG-9": "Droide de artillería pesado de la C.I.S., diseñado para proporcionar fuego de largo alcance y apoyo contra las fuerzas terrestres enemigas.",
+
+  "LM-432": "Droide cangrejo especializado en terrenos pantanosos y fangosos. Sus patas blindadas le permiten avanzar y trepar por superficies irregulares.",
+
+  "Octuptarra": "Andador droide de tres patas fabricado por la Unión Tecnológica. Fue utilizado como una unidad de combate pesada durante las Guerras Clon.",
+
+  "Droide araña enano DSD1": "Droide de combate compacto capaz de desplazarse por espacios estrechos. Está equipado con un potente cañón láser frontal.",
+
+  "IG-227 Hailfire": "Tanque droide especializado en ataques de largo alcance. Transporta una enorme cantidad de misiles y funciona como plataforma de apoyo pesado.",
+
+  "MTT": "Transporte pesado diseñado para desplegar grandes cantidades de droides de batalla directamente en el campo de combate.",
+
+  "STAP": "Plataforma aérea individual utilizada por los droides de batalla para reconocimiento, patrullaje y desplazamientos rápidos.",
+
+  "GAT": "Tanque ligero blindado destinado a proporcionar apoyo pesado a las fuerzas terrestres mediante cañones láser y lanzamisiles.",
+
+  "HAG-M": "Vehículo de artillería móvil diseñado para proporcionar fuego indirecto y ataques de largo alcance a las fuerzas enemigas."
 };
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
