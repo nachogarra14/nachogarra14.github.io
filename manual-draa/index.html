@@ -57,17 +57,23 @@ function mostrar(){let q=$("buscar").value.toLowerCase(),f=$("faccion").value,c=
 $("lista").innerHTML=datos.filter(d=>(d.n+" "+d.t+" "+d.f+" "+d.fab).toLowerCase().includes(q)&&(f=="Todas las facciones"||d.f==f)&&(c=="Todas las categorías"||d.c==c)&&(t=="Todos los tipos"||d.t==t)).map((d,i)=>`<article class="card" onclick="abrir(${i})"><img src="${d.img}" onerror="this.style.visibility='hidden'"><div><h2>${d.n}</h2><small>${d.f} · ${d.t}</small></div></article>`).join("")||"<p>No se encontraron unidades.</p>"}
 function abrir(i){let d=datos[i];$("detalle").innerHTML=`<h2>${d.n}</h2><p><b>Facción:</b> ${d.f}<br><b>Categoría:</b> ${d.c}<br><b>Clase:</b> ${d.t}</p><ul><li><b>Vida:</b> ${d.v}</li><li><b>Reparación:</b> ${d.r}</li><li><b>Tripulación:</b> ${d.trip}</li><li><b>Armamento:</b> ${d.arm}</li><li><b>Fabricante:</b> ${d.fab}</li><li><b>Hiperespacio:</b> ${d.hip}</li><li><b>Aceleración:</b> ${d.vel}</li></ul>`;$("modal").style.display="block"}
 function cerrar() {
-  $("modal").style.display = "none";
+  document.getElementById("modal").style.display = "none";
 }
 
 function limpiar() {
-  $("buscar").value = "";
-  $("faccion").selectedIndex = 0;
-  $("categoria").selectedIndex = 0;
-  $("tipo").selectedIndex = 0;
+  document.getElementById("buscar").value = "";
+  document.getElementById("faccion").selectedIndex = 0;
+  document.getElementById("categoria").selectedIndex = 0;
+  document.getElementById("tipo").selectedIndex = 0;
   mostrar();
 }
-document.querySelectorAll("input,select").forEach(e=>e.oninput=mostrar);mostrar();
+
+document.getElementById("buscar").addEventListener("input", mostrar);
+document.getElementById("faccion").addEventListener("change", mostrar);
+document.getElementById("categoria").addEventListener("change", mostrar);
+document.getElementById("tipo").addEventListener("change", mostrar);
+
+mostrar();
 </script>
 </body>
 </html>
