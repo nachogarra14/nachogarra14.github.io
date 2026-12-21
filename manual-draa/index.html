@@ -282,8 +282,31 @@ const descripciones = {
 
   "Recusant": "Destructor ligero utilizado como unidad de línea y apoyo de fuego. Su elevada automatización y sus múltiples baterías le permiten combatir junto a flotas mayores o actuar de forma independiente.",
 
-  "Lucrehulk": "Acorazado y nave de control de la C.I.S. Su enorme capacidad de transporte y despliegue permite coordinar ejércitos droides, suministros y fuerzas espaciales durante campañas prolongadas."
+  "Lucrehulk": "Acorazado y nave de control de la C.I.S. Su enorme capacidad de transporte y despliegue permite coordinar ejércitos droides, suministros y fuerzas espaciales durante campañas prolongadas.",
 
+    "Dynamic Class": "Carguero ligero utilizado por comerciantes, contrabandistas y grupos independientes. Su diseño fiable permite transportar carga y adaptarse a distintas necesidades.",
+
+  "Caza estelar N-1": "Caza de defensa planetaria de Naboo. Combina velocidad, maniobrabilidad y un diseño elegante, aunque está pensado principalmente para patrulla y defensa local.",
+
+  "Nantex": "Caza territorial geonosiano utilizado posteriormente por la C.I.S. Sus alas móviles y su gran maniobrabilidad lo hacen eficaz en combates de corto alcance.",
+
+  "Cutlass-9": "Caza de patrulla empleado por fuerzas de seguridad locales. Prioriza la resistencia y la fiabilidad para escolta, control espacial y protección de zonas.",
+
+  "GAT-12 Skipray": "Nave de ataque pesada que combina la velocidad de un caza con la potencia de fuego de una cañonera ligera. Es utilizada por piratas, corporaciones y cazarrecompensas.",
+
+  "Gauntlet Mandaloriano": "Nave multifunción mandaloriana capaz de operar como caza estelar y transporte ligero. Es adecuada para incursiones rápidas, escolta y despliegue de tropas.",
+
+  "Scurrg H-6": "Bombardero pesado desarrollado originalmente como prototipo experimental. Destaca por su enorme potencia de fuego y su capacidad para atacar objetivos espaciales y terrestres.",
+
+  "IG-2000": "Carguero ligero altamente modificado y utilizado por el droide cazarrecompensas IG-88. Su armamento pesado lo convierte en una nave peligrosa para su tamaño.",
+
+  "M12-L Kimogila": "Caza pesado diseñado para clientes privados, fuerzas locales y cazarrecompensas. Su blindaje y potencia de fuego le permiten enfrentarse a cazas más ligeros.",
+
+  "M3-A Scyk": "Caza ligero de diseño modular utilizado por mercenarios, fuerzas locales y grupos criminales. Puede adaptar su configuración a diferentes misiones.",
+
+  "Zenuas 33": "Caza estelar avanzado de las fuerzas de Umbara. Se caracteriza por su sigilo, maniobrabilidad y tecnología especializada para operaciones de combate.",
+
+  "GR-75": "Transporte mediano modular utilizado para logística, evacuación y apoyo estratégico. Su función principal es trasladar suministros, personal y equipos bajo escolta."
 };
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
