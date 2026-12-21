@@ -68,7 +68,16 @@ small{color:#aebbd0}.modal{
   background:#1d2635;
   border-radius:10px;
 }
+.siglas-ficha{
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid #40516b;
+}
 
+.siglas-ficha h3{
+  color:#ffd166;
+  margin-bottom:8px;
+}
 li{margin:8px 0}
 </style>
 </head>
@@ -308,6 +317,48 @@ const descripciones = {
 
   "GR-75": "Transporte mediano modular utilizado para logística, evacuación y apoyo estratégico. Su función principal es trasladar suministros, personal y equipos bajo escolta."
 };
+const siglas = {
+  "AAT": {
+    nombre: "Armored Assault Tank",
+    traduccion: "Tanque de asalto blindado"
+  },
+  "AT-TE": {
+    nombre: "All Terrain Tactical Enforcer",
+    traduccion: "Ejecutor táctico todoterreno"
+  },
+  "AT-RT": {
+    nombre: "All Terrain Reconnaissance Transport",
+    traduccion: "Transporte de reconocimiento todoterreno"
+  },
+  "LAAT/i": {
+    nombre: "Low Altitude Assault Transport / Infantry",
+    traduccion: "Transporte de asalto de baja altitud / infantería"
+  },
+  "LAAT/c": {
+    nombre: "Low Altitude Assault Transport / Carrier",
+    traduccion: "Transporte de asalto de baja altitud / portador"
+  },
+  "MTT": {
+    nombre: "Multi-Troop Transport",
+    traduccion: "Transporte de tropas múltiples"
+  },
+  "STAP": {
+    nombre: "Single Trooper Aerial Platform",
+    traduccion: "Plataforma aérea individual para tropas"
+  },
+  "HMP Gunship": {
+    nombre: "Heavy Missile Platform",
+    traduccion: "Plataforma pesada de misiles"
+  },
+  "ARC-170": {
+    nombre: "Aggressive ReConnaissance 170",
+    traduccion: "Caza estelar pesado de reconocimiento"
+  },
+  "BARC Speeder": {
+    nombre: "Biker Advanced Recon Commando",
+    traduccion: "Vehículo speeder de reconocimiento avanzado"
+  }
+};
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
 function mostrar() {
@@ -349,6 +400,7 @@ function mostrar() {
 }
 function abrir(i) {
   const d = datos[i];
+  const s = siglas[d.n];
 
   $("detalle").innerHTML = `
     <h2>${d.n}</h2>
@@ -373,6 +425,14 @@ function abrir(i) {
       <h3>Descripción</h3>
       <p>${descripciones[d.n] || "Descripción pendiente de agregar."}</p>
     </section>
+
+    ${s ? `
+      <section class="siglas-ficha">
+        <h3>Siglas y designación</h3>
+        <p><b>${d.n}:</b> <em>${s.nombre}</em></p>
+        <p>${s.traduccion}</p>
+      </section>
+    ` : ""}
   `;
 
   $("modal").style.display = "block";
