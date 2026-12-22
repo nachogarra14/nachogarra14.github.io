@@ -198,6 +198,8 @@ const datos=[
 {n:"M3-A Scyk",f:"Mandalorianos extremistas",c:"Vehículos aéreos",t:"Caza ligero",v:"350 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones láser (2)",fab:"MandalMotors",hip:"No",vel:"250 km/h",img:"imagenes/scyk.jpg"},
 
 {n:"Zenuas 33",f:"Fuerzas umbaranas",c:"Vehículos aéreos",t:"Caza estelar",v:"400 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañón de plasma (1), lanzamisiles (2)",fab:"Ghost Armaments",hip:"No",vel:"250 km/h",img:"imagenes/zenoas-33.jpg"}
+,
+{n:"AT-AP",f:"República Galáctica",c:"Vehículos terrestres",t:"Caminante",v:"2200 HP",r:"Nivel 4 — 7 éxitos",trip:"Piloto (1), artillero (1)",arm:"Cañón láser (1), cañón giratorio y cañón pesado, activado al desplegar la tercera pata",fab:"Quatra Yekdar",hip:"No aplica",vel:"55 km/h",img:"imagenes/at-ap.jpg"}
 ];
 const descripciones = {
   "ARC-170": "Caza estelar pesado utilizado por la República Galáctica en batallas espaciales. Su gran potencia de fuego le permite enfrentarse a naves capitales y cazas enemigos.",
@@ -316,6 +318,8 @@ const descripciones = {
   "Zenuas 33": "Caza estelar avanzado de las fuerzas de Umbara. Se caracteriza por su sigilo, maniobrabilidad y tecnología especializada para operaciones de combate.",
 
   "GR-75": "Transporte mediano modular utilizado para logística, evacuación y apoyo estratégico. Su función principal es trasladar suministros, personal y equipos bajo escolta."
+
+  "AT-AP": "El All Terrain Attack Pod (AT-AP), también llamado andador de artillería autopropulsado AT-AP y apodado «tanque francotirador», era un andador de tres patas utilizado por el Gran Ejército de la República para realizar ataques de artillería de largo alcance durante la etapa final de las Guerras Clon.",
 };
 const siglas = {
   "AAT": {
@@ -357,8 +361,12 @@ const siglas = {
   "BARC Speeder": {
     nombre: "Biker Advanced Recon Commando",
     traduccion: "Vehículo speeder de reconocimiento avanzado"
-  }
-};
+  },
+"AT-AP": {
+  nombre: "All Terrain Attack Pod",
+  traduccion: "Andador de artillería autopropulsado"
+}  
+;
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
 function mostrar() {
