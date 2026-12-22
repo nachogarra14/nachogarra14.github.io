@@ -228,11 +228,11 @@ const datos=[
 {n:"Lucrehulk",f:"C.I.S.",c:"Naves capitales",t:"Acorazado / nave de control y despliegue masivo",v:"No especificada",r:"No aplica",trip:"Tripulación (203060), droides plegados (40000)",arm:"Turboláseres (51), cañones láser (520) y puntos de defensa láser (185)",fab:"Hoersch-Kessel Drive",hip:"Sí, clase 1",vel:"No especificada",img:"imagenes/lucrehulk.jpg"}
 ,{n:"Dynamic Class",f:"Civiles / contrabandistas",c:"Vehículos aéreos",t:"Carguero ligero",v:"800 HP",r:"No es posible",trip:"Piloto (1), artillero (1), pasajeros (6)",arm:"Cañones bláster duales (2), torretas bláster de artillería duales (2)",fab:"Core Galaxy Systems",hip:"No",vel:"195 km/h",img:"imagenes/dynamic-class.jpg"},
 
-{n:"Caza estelar N-1",f:"Naboo / República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"Nivel 2 — 4 éxitos",trip:"Piloto (1), astromecánico (1)",arm:"Cañones láser (2), lanzador de torpedos de protones (1)",fab:"Theed Palace Space Vessel Engineering Corps",hip:"No",vel:"275 km/h",img:"imagenes/n-1.jpg"},
+{n:"Caza estelar N-1",f:"Naboo / República Galáctica",grupo:"República Galáctica",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"Nivel 2 — 4 éxitos",trip:"Piloto (1), astromecánico (1)",arm:"Cañones láser (2), lanzador de torpedos de protones (1)",fab:"Theed Palace Space Vessel Engineering Corps",hip:"No",vel:"275 km/h",img:"imagenes/n-1.jpg"},
 
-{n:"Nantex",f:"Geonosianos / C.I.S.",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones láser (2)",fab:"Huppla Pasa Tisc Shipwrights Collective",hip:"No",vel:"250 km/h",img:"imagenes/nantex.jpg"},
+{n:"Nantex",f:"Geonosianos / C.I.S.",grupo:"C.I.S.",c:"Vehículos aéreos",t:"Caza estelar",v:"250 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones láser (2)",fab:"Huppla Pasa Tisc Shipwrights Collective",hip:"No",vel:"250 km/h",img:"imagenes/nantex.jpg"},
 
-{n:"Cutlass-9",f:"Fuerzas de Defensa de SoroSuub / C.I.S.",c:"Vehículos aéreos",t:"Caza de patrulla",v:"250 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones bláster (2), lanzadores de misiles de protones (2)",fab:"SoroSuub Corporation",hip:"No",vel:"250 km/h",img:"imagenes/cutlass-9.jpg"},
+{n:"Cutlass-9",f:"Fuerzas de Defensa de SoroSuub / C.I.S.",grupo:"C.I.S.",c:"Vehículos aéreos",t:"Caza de patrulla",v:"250 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones bláster (2), lanzadores de misiles de protones (2)",fab:"SoroSuub Corporation",hip:"No",vel:"250 km/h",img:"imagenes/cutlass-9.jpg"},
 
 {n:"GAT-12 Skipray",f:"Black Sun / piratas / civiles",c:"Vehículos aéreos",t:"Nave de ataque pesada / cañonera",v:"250 HP",r:"No es posible",trip:"Piloto (1)",arm:"Cañones bláster de repetición (2), lanzadores de misiles (2), cañones bláster de alta frecuencia (2)",fab:"Sienar Fleet Systems",hip:"No",vel:"195 km/h",img:"imagenes/skipray.jpg"},
 
@@ -422,7 +422,14 @@ const siglas = {
 };
   
 const $=id=>document.getElementById(id);
-["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
+[...new Set(datos.map(d => d.grupo || d.f))]
+  .forEach(v => $("faccion").add(new Option(v, v)));
+
+[...new Set(datos.map(d => d.c))]
+  .forEach(v => $("categoria").add(new Option(v, v)));
+
+[...new Set(datos.map(d => d.t))]
+  .forEach(v => $("tipo").add(new Option(v, v)));
 function mostrar() {
   const q = normalizar($("buscar").value);
   const f = $("faccion").value;
@@ -435,7 +442,7 @@ function mostrar() {
     );
 
     return texto.includes(q) &&
-      (f === "Todas las facciones" || d.f === f) &&
+      (f === "Todas las facciones" || (d.grupo || d.f) === f)
       (c === "Todas las categorías" || d.c === c) &&
       (t === "Todos los tipos" || d.t === t);
   });
