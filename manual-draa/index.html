@@ -55,14 +55,16 @@ small{color:#aebbd0}.modal{
   z-index:1000;
   background:#000b;
   padding:5vh 20px;
+  overflow:hidden;
 }
-
 .ficha{
   position:relative;
   z-index:1001;
   max-width:700px;
-  max-height:85vh;
-  overflow:auto;
+  max-height:90vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
   margin:auto;
   padding:24px;
   background:#1d2635;
@@ -204,6 +206,9 @@ li{margin:8px 0}
   .pie-texto{
     text-align:center;
   }
+}
+body.modal-abierto{
+  overflow:hidden;
 }
 </style>
 </head>
@@ -604,11 +609,12 @@ function abrir(i) {
   `;
 
   $("modal").style.display = "block";
+document.body.classList.add("modal-abierto");
 }
 function cerrar() {
   document.getElementById("modal").style.display = "none";
+  document.body.classList.remove("modal-abierto");
 }
-
 function limpiar() {
   document.getElementById("buscar").value = "";
   document.getElementById("faccion").selectedIndex = 0;
