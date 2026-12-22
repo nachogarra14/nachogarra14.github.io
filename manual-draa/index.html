@@ -317,7 +317,7 @@ const descripciones = {
 
   "Zenuas 33": "Caza estelar avanzado de las fuerzas de Umbara. Se caracteriza por su sigilo, maniobrabilidad y tecnología especializada para operaciones de combate.",
 
-  "GR-75": "Transporte mediano modular utilizado para logística, evacuación y apoyo estratégico. Su función principal es trasladar suministros, personal y equipos bajo escolta."
+  "GR-75": "Transporte mediano modular utilizado para logística, evacuación y apoyo estratégico. Su función principal es trasladar suministros, personal y equipos bajo escolta.",
 
   "AT-AP": "El All Terrain Attack Pod (AT-AP), también llamado andador de artillería autopropulsado AT-AP y apodado «tanque francotirador», era un andador de tres patas utilizado por el Gran Ejército de la República para realizar ataques de artillería de largo alcance durante la etapa final de las Guerras Clon.",
 };
@@ -365,8 +365,9 @@ const siglas = {
 "AT-AP": {
   nombre: "All Terrain Attack Pod",
   traduccion: "Andador de artillería autopropulsado"
-}  
-;
+}
+};
+  
 const $=id=>document.getElementById(id);
 ["f","c","t"].forEach((x,i)=>[...new Set(datos.map(d=>d[x]))].forEach(v=>$(["faccion","categoria","tipo"][i]).add(new Option(v,v))));
 function mostrar() {
